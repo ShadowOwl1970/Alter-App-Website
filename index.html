@@ -1,757 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Alter — Character Manager for Root</title>
-
-  <meta
-    name="description"
-    content="Alter is a character management and proxy app built for roleplayers on Root."
-  />
-
-  <link rel="icon" type="image/png" href="./alter-icon.png?v=3" />
-  <link rel="shortcut icon" type="image/png" href="./alter-icon.png?v=3" />
-
-  <style>
-    :root {
-      --bg: #101116;
-      --panel: #18191f;
-      --panel-2: #1f2027;
-      --border: #2d2f38;
-      --text: #f7f7f9;
-      --muted: #8f92a0;
-      --purple: #725cf3;
-      --lavender: #9b8aff;
-      --green: #8fd6a5;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(
-          circle at 80% 10%,
-          rgba(114, 92, 243, 0.16),
-          transparent 28%
-        ),
-        radial-gradient(
-          circle at 10% 90%,
-          rgba(155, 138, 255, 0.06),
-          transparent 30%
-        ),
-        var(--bg);
-
-      color: var(--text);
-
-      font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    /* NAV */
-
-    nav {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-inner {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .brand-name {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 72px 0 56px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 64px;
-    }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--lavender);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 700px;
-      font-size: clamp(48px, 7vw, 78px);
-      line-height: 1;
-      letter-spacing: -0.05em;
-    }
-
-    .gradient {
-      background: linear-gradient(
-        110deg,
-        #ffffff 0%,
-        #d0c7ff 45%,
-        var(--purple) 100%
-      );
-
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      max-width: 620px;
-      margin: 24px 0 0;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: 0.15s ease;
-    }
-
-    .button-primary {
-      background: var(--purple);
-      color: white;
-      box-shadow: 0 10px 30px rgba(114, 92, 243, 0.25);
-    }
-
-    .button-primary:hover {
-      background: #816cf8;
-      transform: translateY(-1px);
-    }
-
-    .button-secondary {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: #d8d9df;
-    }
-
-    .button-secondary:hover {
-      background: var(--panel-2);
-      border-color: #454853;
-    }
-
-    /* HERO BRAND PANEL */
-
-    .hero-panel {
-      min-height: 360px;
-      border: 1px solid rgba(155, 138, 255, 0.2);
-      border-radius: 24px;
-      background:
-        radial-gradient(
-          circle at 70% 20%,
-          rgba(155, 138, 255, 0.2),
-          transparent 35%
-        ),
-        linear-gradient(
-          145deg,
-          #181922,
-          #111217
-        );
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.32);
-    }
-
-    .hero-brand {
-      text-align: center;
-    }
-
-    .hero-brand img {
-      width: 155px;
-      height: 155px;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 24px;
-    }
-
-    .hero-brand h2 {
-      margin: 0;
-      font-size: 34px;
-      letter-spacing: 0.22em;
-    }
-
-    .hero-brand p {
-      margin: 8px 0 0;
-      color: var(--lavender);
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    /* FEATURES */
-
-    .section {
-      padding: 48px 0;
-    }
-
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 30px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(34px, 5vw, 48px);
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-    }
-
-    .section-heading p {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      min-height: 190px;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(24, 25, 31, 0.86);
-    }
-
-    .feature-number {
-      color: var(--lavender);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-    }
-
-    .feature-card h3 {
-      margin: 18px 0 8px;
-      font-size: 20px;
-    }
-
-    .feature-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .about-card {
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--panel);
-    }
-
-    .about-card h3 {
-      margin: 0 0 10px;
-      font-size: 22px;
-    }
-
-    .about-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px rgba(143, 214, 165, 0.6);
-    }
-
-    /* FOOTER */
-
-    footer {
-      margin-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: #6e707c;
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .container {
-        width: min(100% - 28px, 1120px);
-      }
-
-      .nav-inner {
-        min-height: 66px;
-      }
-
-      .nav-links {
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 48px 0 36px;
-      }
-
-      .hero-copy {
-        font-size: 16px;
-      }
-
-      .hero-panel {
-        min-height: 300px;
-        padding: 28px;
-      }
-
-      .hero-brand img {
-        width: 125px;
-        height: 125px;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 38px 0;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 22px 0;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <nav>
-    <div class="container nav-inner">
-
-      <a class="brand" href="./">
-        <img
-          src="./alter-icon.png"
-          alt="Alter logo"
-        />
-
-        <span class="brand-name">
-          ALTER
-        </span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#features">
-          Features
-        </a>
-
-        <a href="./privacy.html">
-          Privacy
-        </a>
-      </div>
-
-    </div>
-  </nav>
-
-  <main>
-
-    <section class="hero">
-      <div class="container hero-grid">
-
-        <div>
-
-          <p class="eyebrow">
-            Built for roleplayers on Root
-          </p>
-
-          <h1>
-            Many characters.
-            <span class="gradient">
-              One voice.
-            </span>
-          </h1>
-
-          <p class="hero-copy">
-            Create characters, build worlds, and write with other roleplayers
-            in your browser. On Root, you can also speak as your characters in chat.
-          </p>
-
-          <div class="hero-actions">
-
-            <a
-              class="button button-primary"
-              href="https://shadowowl1970.github.io/Alter/"
-            >
-              Open in Browser
-            </a>
-
-            <a
-              class="button button-secondary"
-              href="#features"
-            >
-              Explore Alter
-            </a>
-
-            <a
-              class="button button-secondary"
-              href="./privacy.html"
-            >
-              Privacy Policy
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="hero-panel">
-
-          <div class="hero-brand">
-
-            <img
-              src="./alter-icon.png"
-              alt="Alter"
-            />
-
-            <h2>
-              ALTER
-            </h2>
-
-            <p>
-              Many characters. One voice.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <section
-      class="section"
-      id="features"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <p class="eyebrow">
-            Character management made simple
-          </p>
-
-          <h2>
-            Stay focused on the story.
-          </h2>
-
-          <p>
-            Alter brings your characters and proxy tools together
-            in one place so switching roles feels natural instead
-            of interrupting the scene.
-          </p>
-
-        </div>
-
-        <div class="feature-grid">
-
-          <article class="feature-card">
-            <div class="feature-number">
-              01
-            </div>
-
-            <h3>
-              Character Manager
-            </h3>
-
-            <p>
-              Create, edit, search, organize, and delete your
-              characters from one dedicated interface.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-number">
-              02
-            </div>
-
-            <h3>
-              Manual Proxying
-            </h3>
-
-            <p>
-              Use prefixes, suffixes, or aliases to quickly speak
-              as different characters in Root channels.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-number">
-              03
-            </div>
-
-            <h3>
-              Autoproxy
-            </h3>
-
-            <p>
-              Choose an active character and let Alter
-              automatically proxy your normal messages.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-number">
-              04
-            </div>
-
-            <h3>
-              Character Avatars
-            </h3>
-
-            <p>
-              Give each character a visual identity inside your
-              Character Manager using image URLs.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-number">
-              05
-            </div>
-
-            <h3>
-              Groups & Aliases
-            </h3>
-
-            <p>
-              Organize large character libraries and create
-              alternate proxies for faster character switching.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-number">
-              06
-            </div>
-
-            <h3>
-              Root Account Linking
-            </h3>
-
-            <p>
-              Securely associate your Root identity with your
-              Alter character library using temporary link codes.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section">
-
-      <div class="container about-grid">
-
-        <article class="about-card">
-
-          <h3>
-            Built specifically for Root
-          </h3>
-
-          <p>
-            Alter is designed around Root communities and
-            roleplay workflows rather than adapting a proxy tool
-            created for another platform.
-          </p>
-
-          <div class="status">
-            <span class="status-dot"></span>
-            Alter 1.0
-          </div>
-
-        </article>
-
-        <article class="about-card">
-
-          <h3>
-            Privacy-conscious by design
-          </h3>
-
-          <p>
-            Alter only processes and stores information required
-            to provide character management, account linking,
-            proxying, and related functionality.
-          </p>
-
-          <div class="hero-actions">
-
-            <a
-              class="button button-secondary"
-              href="./privacy.html"
-            >
-              Read Privacy Policy
-            </a>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer>
-
-    <div class="container footer-inner">
-
-      <div>
-        © 2026 Alter — Many characters. One voice.
-      </div>
-
-      <div class="footer-links">
-        <a href="./">
-          Home
-        </a>
-
-        <a href="./privacy.html">
-          Privacy
-        </a>
-      </div>
-
-    </div>
-
-  </footer>
-
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alter 2.0 — A home for roleplayers</title>
+<meta name="description" content="Create characters, build worlds and write with other roleplayers. Use Alter in your browser or on Root.">
+<link rel="icon" href="./alter-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0919;color:#faf6ff;font:16px/1.6 system-ui,sans-serif}a{color:inherit;text-decoration:none}nav,footer,.wrap{width:min(1120px,91%);margin:auto}nav,footer,.brand,.links,.actions{display:flex;align-items:center;justify-content:space-between;gap:26px}nav{height:82px;font-size:14px;position:relative;z-index:2}.brand{gap:8px;font: bold 29px Georgia}.brand img{width:42px;height:42px;object-fit:contain;border-radius:12px}.links,footer,p{color:#c8c2df}.links a:hover,footer a:hover{color:white;text-decoration:underline}.btn{display:inline-block;border:1px solid #ffffff49;padding:11px 21px;border-radius:100px;font-weight:600;font-size:15px;background:#17102d99}.btn:hover{border-color:white;filter:brightness(1.18)}.primary{background:#d6c1ff;color:#25113f;border-color:transparent}.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 98%,#faabc5 0,#8953ad 29%,#392766 53%,#100c26 81%,#090619);overflow:hidden}canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}.intro{text-align:center;padding:87px 18px 218px}.over{font-size:12px;font-weight:700;letter-spacing:.21em;text-transform:uppercase;color:#dac5ff}h1,h2,h3{font:normal clamp(52px,6.8vw,100px)/1 Georgia,serif;letter-spacing:-.05em;margin:22px 0}em{color:#ebd6ff}p{margin:10px 0 22px}.intro p{max-width:530px;margin:24px auto 30px;font-size:18px;color:#f1ecff;text-shadow:0 1px 6px #241642}.actions{justify-content:center;gap:12px;flex-wrap:wrap}.wrap{padding:80px 0}h2{font-size:clamp(38px,4.4vw,65px)}h3{font-size:32px;letter-spacing:-.03em}.columns{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.choice{display:block;width:100%;cursor:pointer;background:none;border:none;border-bottom:1px solid #ffffff24;padding:19px 0;color:#aaa2c4;font:22px Georgia;text-align:left}.choice span{float:right}.choice[aria-pressed=true]{color:#e5cbff;border-color:#bc8efa}.sample{background:linear-gradient(145deg,#2a1c49,#141026);padding:clamp(22px,4vw,56px);border-radius:28px;border:1px solid #ffffff24}.sample blockquote{font:italic 25px/1.45 Georgia;margin:26px 0;color:#f2dfff}.sample hr{border:0;border-top:1px solid #ffffff21}#access{background:#151026}.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff1f}.row span{color:#cbb3ff;font-size:14px}footer{padding:28px 0;font-size:14px}details{margin-top:20px}summary{cursor:pointer}li{margin:9px 0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffdfa5;outline-offset:4px}
+@media(max-width:740px){.links{display:none}.columns{grid-template-columns:1fr;gap:32px}.intro{padding:65px 16px 170px}.intro p{font-size:16px;max-width:345px}.wrap{padding:50px 0}.btn{font-size:14px;padding:11px 16px}nav{height:70px}.actions{gap:8px}h1{font-size:clamp(42px,10vw,66px)}footer{gap:10px}.over{font-size:10px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.grid article{border-top:1px solid #8560bc;padding:28px 18px;background:linear-gradient(#221738,transparent)}.grid h3{letter-spacing:-.03em}.faq{max-width:850px}.faq details{border-bottom:1px solid #ffffff29;padding-bottom:18px}.faq summary{font-size:18px}.faq a{text-decoration:underline;overflow-wrap:anywhere}#features{padding-bottom:10px}.sample{min-width:0}.row{flex-wrap:wrap}.choice{min-height:48px}#toolkit{padding-top:58px}@media(max-width:860px){.links{display:none}.columns{grid-template-columns:1fr}.intro p{max-width:480px}}@media(max-width:500px){.intro p{font-size:16px}.actions .btn{padding:10px 13px}.intro{padding-bottom:180px}.grid article{padding:22px 12px}} 
+</style>
+<header class="hero">
+<canvas aria-hidden="true"></canvas>
+<nav><a class="brand" href="./"><img src="./alter-icon.png" alt="">Alter</a><div class="links"><a href="#toolkit">Features</a><a href="#access">Platforms</a><a href="#help">FAQ</a><a href="./privacy.html">Privacy</a></div><a class="btn" href="#root">Root setup ↓</a></nav>
+<div class="intro"><div class="over">✦ &nbsp; Alter 2.0 &nbsp; · &nbsp; Early access &nbsp; · &nbsp; 16+</div>
+<h1>Many characters.<br><em>One voice.</em></h1>
+<p>Create characters, build worlds and find a writing partner. Keep your scenes, notes and conversations together.</p>
+<div class="actions"><a class="btn primary" href="https://shadowowl1970.github.io/Alter/">Open in Browser</a><a class="btn" href="#features">Explore Alter ↓</a></div></div>
+</header>
+<main>
+<section class="wrap columns" id="features"><div><div class="over">Inside Alter</div><h2>From the first idea<br>to the first reply.</h2>
+<div id="choices" aria-label="Explore features"></div></div>
+<article class="sample" aria-live="polite"><div class="over" id="label"></div><h3 id="title"></h3><p id="copy"></p><hr><blockquote id="example"></blockquote></article></section>
+<section class="wrap" id="toolkit"><div class="over">The writer’s toolkit</div><h2>What’s inside Alter 2.0</h2><div class="grid"><article><div class="over">01 &nbsp; ✦ &nbsp; Character Studio</div><h3>Build a cast</h3><p>Give each character a portrait, a backstory and a place in your world. Arrange a custom sheet on the canvas, save the layout as a template and reuse it for the next character.</p></article>
+<article><div class="over">02 &nbsp; ✦ &nbsp; Worlds</div><h3>Open the gates</h3><p>Map locations, add NPCs and connect your cast. Share a guide by invitation, review character submissions and keep scenes organized in world channels.</p></article>
+<article><div class="over">03 &nbsp; ✦ &nbsp; Showcase</div><h3>Share a first look</h3><p>Publish a character, a world or a work in progress. Preview what other writers will see, browse by feed or grid, leave comments and bookmark favorites.</p></article>
+<article><div class="over">04 &nbsp; ✦ &nbsp; Match</div><h3>Find your co-writer</h3><p>Post a plot with your genres, writing style, content warnings and expectations. Filter for one-on-one or group stories and review interest requests before you start.</p></article>
+<article><div class="over">05 &nbsp; ✦ &nbsp; Messages</div><h3>Keep the scene going</h3><p>Switch between character dialogue and out-of-character planning. Choose who speaks, roll dice in the conversation, share images and keep private or shared notes.</p></article>
+<article><div class="over">06 &nbsp; ✦ &nbsp; Your space</div><h3>Make Alter yours</h3><p>Write under a pen name, personalize your profile and catch up from Home. Manage notifications, accessibility and blocked accounts in Settings.</p></article></div></section>
+<section id="access"><div class="wrap columns">
+<div id="root"><div class="over">Available on Root</div><h2>Bring your cast<br>into chat.</h2><p>Use Alter in a Root community that has it installed. Set up character names, portraits and aliases for Root channels. Use a prefix to switch voices for one message, or turn on autoproxy to stay in character.</p>
+<details><summary>How to get started on Root</summary><ol><li>Open your community in Root and look for Alter in its apps. If it’s missing, ask a community admin about adding it.</li><li>Open Alter 2.0 and sign in with your Alter account.</li><li>Visit Studio for cloud-saved characters. Open Root Proxies to manage channel identities separately.</li></ol></details></div>
+<div class="sample"><div class="over">Standalone app</div><h3>Take your stories with you.</h3><p>Sign in with your Alter account to access your cloud library in your browser. No download needed.</p>
+<div class="row"><b>Web browser</b><a class="btn primary" href="https://shadowowl1970.github.io/Alter/">Open in Browser</a></div><div class="row" id="mobile"><b>iOS &amp; Android</b><span>Planned</span></div><div class="row" id="desktop"><b>Desktop download</b><span>Planned</span></div></div>
+</div></section><section class="wrap faq" id="help"><div class="over">Before you start</div><h2>Good to know</h2>
+<details><summary>Who can use Alter?</summary><p>Alter is in early access for writers aged 16 and older. Verify your email when you sign up. Features may change during testing, so keep copies of important work.</p></details>
+<details><summary>How much can I save for free?</summary><p>The free library holds five characters and two worlds. Export a copy and check it before removing a creation to free up space.</p></details>
+<details><summary>Do I need Root to write?</summary><p>No. Open Alter in your browser for Studio, Showcase, Match and Messages. Root adds channel proxying. Sign in with the same Alter account on both to use your cloud-saved characters. Local drafts stay on the device where you made them.</p></details>
+<details><summary>Can other writers see my drafts?</summary><p>Saving to Studio doesn’t publish your work. Choose what to share through Showcase, world invitations or conversations. Check your linked previews after editing. <a href="./privacy.html">Read the privacy policy</a>.</p></details>
+<details><summary>How do I get help?</summary><p>Use Help &amp; feedback in Alter or email <a href="mailto:support.alterapp@gmail.com">support.alterapp@gmail.com</a>. Report inappropriate content using the reporting tools in Alter.</p></details></section></main>
+<footer><a href="./">© 2026 Alter</a><a href="./privacy.html">Privacy policy</a><a href="#">Back to top ↑</a></footer>
+<script>
+const features=[
+['Studio','The cartographer','Create a character, give them a portrait and a history, then connect them to a world you’ve built.','Mira draws coastlines from memory. This morning, she drew a city that sank a century ago.'],
+['Showcase','The drowned city','Publish a character or world for the community to explore. Choose what to share from your library.','The bells of Veyra still ring at low tide. No one on shore has ever seen the towers.'],
+['Match','A partner for the voyage','Browse roleplay ideas by genre and writing style. Send an interest request when a plot catches your eye.','Seeking a lighthouse keeper who recognizes Mira’s map. One-on-one fantasy, paragraph replies.'],
+['Messages','The first crossing','Write in character, step out of character to plan a scene, and keep shared notes with your writing partner.','“You’ve drawn my window,” the keeper said. “How did you know which light I leave on?”']]
+const find=id=>document.getElementById(id)
+features.forEach(([name,title,copy,example],i)=>{
+ const button=document.createElement('button')
+ button.className='choice'
+ button.innerHTML=name+'<span aria-hidden="true">↗</span>'
+ button.onclick=()=>{
+  for(const item of find('choices').children)item.setAttribute('aria-pressed',String(item===button))
+  find('label').textContent='✦  '+name+'  /  Example'
+  find('title').textContent=title
+  find('copy').textContent=copy
+  find('example').textContent=example
+ }
+ find('choices').append(button)
+ if(i===0)button.click()
+})
+if(matchMedia('(pointer:fine)').matches)find('mobile').before(find('desktop'))
+function reveal(){if(location.hash==='#root')document.querySelector('#root details').open=true}
+addEventListener('hashchange',reveal);reveal()
+document.querySelector('nav .btn').onclick=()=>document.querySelector('#root details').open=true
+// Seeded landscape keeps the stars and ridges stable on resize.
+const sky=document.querySelector('canvas'),ctx=sky.getContext('2d')
+function landscape(){
+ const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2)
+ sky.width=w*d;sky.height=h*d;ctx.scale(d,d)
+ let seed=927
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<w*.36;i++){
+  const x=w*rand(),y=h*rand(),r=rand()
+  ctx.fillStyle='rgba(250,234,255,'+(.15+r*.65)+')'
+  ctx.fillRect(x,y,1+r,1+r)
+  if(r>.96){ctx.fillRect(x-3,y,8,1);ctx.fillRect(x,y-4,1,10)}
+ }
+ const mx=w*.81,my=h*(w<880 ? .155 : .23),rad=Math.min(44,w*.046)
+ ctx.save();ctx.translate(mx,my);ctx.rotate(-.55)
+ ctx.shadowBlur=34;ctx.shadowColor='#e4bdff';ctx.fillStyle='#fff0da'
+ ctx.beginPath();ctx.arc(0,0,rad,.32*Math.PI,1.68*Math.PI);ctx.arc(rad*.62,0,rad*.85,1.47*Math.PI,.53*Math.PI,true);ctx.fill();ctx.restore()
+ const colors=['#9262aa','#634489','#442e6a','#2b1b4e','#191030','#0c0919']
+ colors.forEach((color,k)=>{
+  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,h)
+  const peaks=[]
+  for(let x=0;x<w+4;x+=3){
+   const edge=Math.abs(x/w*2-1),v=x/w*13+k*5
+   const y=h-(h*(.17-k*.028)+Math.min(w*.22,h*.35)*edge**1.65*(.77+.18*Math.sin(v)+.08*Math.sin(v*3)+.03*Math.sin(v*8)+.04*rand()))
+   ctx.lineTo(x,y);peaks.push([x,y])
+  }
+  ctx.lineTo(w,h);ctx.fill()
+  if(k>2)for(const [x,y] of peaks){
+   const t=(4+rand()**3*(k-2)*19)*Math.abs(x/w*2-1)
+   ctx.beginPath();ctx.moveTo(x,y-t)
+   for(let j=1;j<5;j++){ctx.lineTo(x+t*.045*j,y-t+j*t*.26);ctx.lineTo(x,y-t+j*t*.19)}
+   for(let j=4;j>0;j--){ctx.lineTo(x-t*.045*j,y-t+j*t*.26);ctx.lineTo(x,y-t+(j-1)*t*.19)}
+   ctx.fill()
+  }
+ })
+}
+new ResizeObserver(landscape).observe(sky)
+</script>
 </html>
